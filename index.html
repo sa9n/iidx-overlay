@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>月曜夜のIIDX シンプルオーバーレイ</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box;
+      font-family:"M PLUS 1p","Hiragino Kaku Gothic ProN",sans-serif; }
+  body { width:1920px; height:1080px; background:#101013; overflow:hidden; }
+
+  /* 上部コメント（タイトルバー） */
+  #topbar { position:absolute; top:0; left:0; right:0; height:84px;
+            display:flex; align-items:center; padding:0 32px; gap:24px; }
+  #topbar .title { color:#fff; font-size:46px; font-weight:800; }
+  #topbar .badge { background:#2f5fd0; color:#fff; font-size:34px; font-weight:800;
+                   padding:4px 20px; border-radius:999px; }
+  #topbar .right { margin-left:auto; color:#9a9aa3; font-size:32px; font-weight:700; text-align:right; line-height:1.25; }
+  #topbar .ids { font-size:24px; font-weight:500; color:#7d7d88; }
+
+  /* ゲーム画面の枠（OBSでゲーム画面ソースをこの位置・サイズに合わせる） */
+  #game { position:absolute; left:440px; top:100px; width:1456px; height:819px;
+          background:#1b1b20; border-radius:20px; }
+  #game .label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                 color:#9a9aa3; font-size:44px; font-weight:700; }
+
+  /* 右カラム */
+  #camera { position:absolute; left:24px; top:699px; width:392px; height:220px;
+            background:#1b1b20; border-radius:20px; overflow:hidden; }
+  #camera .label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                   color:#9a9aa3; font-size:36px; font-weight:700; }
+  #chat { position:absolute; left:24px; top:100px; width:392px; height:575px;
+          background:#17171c; border-radius:20px; overflow:hidden; }
+  #chat .head { background:#2f5fd0; color:#fff; font-size:32px; font-weight:800;
+                letter-spacing:.15em; text-align:center; padding:10px 0; }
+  #chat .label { padding:20px 28px; color:#9a9aa3; font-size:28px; }
+
+  /* 下部コメント（お知らせ・進捗・時計） */
+  #bottombar { position:absolute; bottom:0; left:0; right:0; height:140px;
+               display:flex; align-items:center; padding:0 32px; }
+  #bottombar .notice .main { color:#fff; font-size:34px; font-weight:700; }
+  #bottombar .notice .main::before { content:""; display:inline-block; width:16px; height:16px;
+               border-radius:50%; background:#2f5fd0; margin-right:18px; }
+  #bottombar .notice .sub { color:#9a9aa3; font-size:28px; font-weight:500; margin:6px 0 0 34px; }
+  #bottombar .progress { margin:0 auto; width:520px; }
+  #bottombar .progress .label { color:#fff; font-size:30px; font-weight:700; }
+  #bottombar .progress .bar { height:22px; background:#282830; border-radius:999px; margin:10px 0 8px; overflow:hidden; }
+  #bottombar .progress .fill { height:100%; width:72%; background:#f04e23; border-radius:999px; }
+  #bottombar .progress .remain { color:#9a9aa3; font-size:28px; font-weight:500; }
+  #bottombar .right { text-align:right; }
+  #bottombar .clock { color:#fff; font-size:46px; font-weight:800; line-height:1.1; }
+  #bottombar .store { color:#9a9aa3; font-size:28px; font-weight:500; margin-top:6px; }
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <div class="title">月曜夜のIIDX</div>
+    <div class="badge">未プレーを減らします</div>
+    <div class="right">SAEKI. ／ 皆伝<div class="ids"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;fill:#c7ccd6"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> @saeki_bemani　IIDX ID 2079-8735</div></div>
+  </div>
+
+  <div id="game"><div class="label">ゲーム画面</div></div>
+
+  <div id="camera"><div class="label">カメラ</div></div>
+
+  <div id="chat">
+    <div class="head">Chat</div>
+    
+  </div>
+
+  <div id="bottombar">
+    <div class="notice">
+      <div class="main">リクエスト／コメント大歓迎</div>
+      <div class="sub">beat-seeker活用中</div>
+    </div>
+    <div class="progress">
+      <div class="label">BEAT-TIER Elite IV → Elite V</div>
+      <div class="bar"><div class="fill"></div></div>
+      <div class="remain">あと39.9pt</div>
+    </div>
+    <div class="right">
+      <div class="clock" id="clock">--:--</div>
+      <div class="store">配信協力：福井レジャーランド板垣店</div>
+    </div>
+  </div>
+<script>
+  function tick() {
+    const d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>

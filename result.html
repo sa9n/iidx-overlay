@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>月曜夜のIIDX 今日の成果</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box;
+      font-family:"M PLUS 1p","Hiragino Kaku Gothic ProN",sans-serif; }
+  body { width:1920px; height:1080px; background:#101013; overflow:hidden; color:#f5f5f7; }
+  header { position:absolute; top:64px; left:80px; right:80px; display:flex; align-items:center; gap:30px; }
+  h1 { font-size:64px; font-weight:800; white-space:nowrap; }
+  .badge { background:#2f5fd0; color:#fff; font-size:36px; font-weight:800;
+           padding:8px 34px; border-radius:999px; white-space:nowrap; }
+  .source { margin-left:auto; color:#9a9aa3; font-size:32px; font-weight:500; white-space:nowrap; }
+  #elite { position:absolute; left:80px; top:220px; width:680px; height:440px;
+           background:#1b1b20; border-radius:28px; padding:52px 50px; }
+  #elite .label { color:#f04e23; font-size:48px; font-weight:800; }
+  #elite .count { margin-top:18px; font-size:200px; font-weight:800; line-height:1; }
+  #elite .count small { font-size:64px; margin-left:20px; }
+  #elite .note { margin-top:34px; color:#9a9aa3; font-size:32px; font-weight:500; }
+  #stats { position:absolute; left:820px; top:220px; width:1020px; }
+  .stat { height:112px; background:#1b1b20; border-radius:20px; margin-bottom:24px;
+          display:flex; align-items:center; padding:0 50px; }
+  .stat .k { color:#9a9aa3; font-size:38px; font-weight:700; }
+  .stat .v { margin-left:auto; font-size:44px; font-weight:800; white-space:nowrap; }
+  .bar { height:36px; background:#282830; border-radius:999px; overflow:hidden; }
+  .bar .fill { height:100%; background:#f04e23; border-radius:999px; }
+  #highlights { position:absolute; left:80px; top:716px; right:80px; }
+  #highlights h2 { font-size:42px; font-weight:800; margin-bottom:28px; }
+  .song { display:flex; align-items:center; height:80px; font-size:37px; font-weight:700; }
+  .song .tick { width:12px; height:46px; margin-right:28px; flex:none; }
+  .song .title { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .song .score { margin-left:auto; width:360px; text-align:right; white-space:nowrap; }
+  .song .pt { width:360px; text-align:right; white-space:nowrap; font-weight:800; }
+</style>
+</head>
+<body>
+  <header>
+    <h1 id="heading"></h1>
+    <div class="badge">月曜夜のIIDX</div>
+    <div class="source">beat-seeker.com&nbsp;&nbsp;#BeatSeeker</div>
+  </header>
+
+  <section id="elite">
+    <div class="label">Elite達成</div>
+    <div class="count"><span id="eliteCount"></span><small>曲</small></div>
+    <div class="note">単曲160pt超え</div>
+  </section>
+
+  <section id="stats">
+    <div class="stat"><span class="k">スコア更新</span><span class="v" id="updated"></span></div>
+    <div class="stat"><span class="k">BEAT-PT</span><span class="v" id="beatPt"></span></div>
+    <div class="stat"><span class="k">Elite Vまで</span><span class="v" id="remain"></span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </section>
+
+  <section id="highlights">
+    <h2>今日のハイライト</h2>
+    <div id="songs"></div>
+  </section>
+
+<script>
+  /* 当日はここだけ書き換える。color: elite=橙赤 / master=赤 / other=青 */
+  const CONFIG = {
+    date: "12/21",
+    eliteCount: 2,
+    updated: 32,
+    beatPt: "16,360.1  (+0.8)",
+    remain: "あと39.9pt",
+    progress: 72, /* % */
+    songs: [
+      { title: "kors k's How to make OTOGE CORE 「LONG」 [A]", score: "3,430",     pt: "160.6pt", color: "elite"  },
+      { title: "BIGWAVERS [A]",                                 score: "3,402",     pt: "160.6pt", color: "elite"  },
+      { title: "BroGamer [L]",                                  score: "4,365 AAA", pt: "159.6pt", color: "other"  },
+    ],
+  };
+  const COLORS = { elite:"#f04e23", master:"#e02020", other:"#2f5fd0" };
+
+  document.getElementById("heading").textContent = CONFIG.date + " 今日の成果";
+  document.getElementById("updated").textContent = CONFIG.updated + "曲";
+  document.getElementById("beatPt").textContent = CONFIG.beatPt;
+  document.getElementById("remain").textContent = CONFIG.remain;
+  document.getElementById("fill").style.width = CONFIG.progress + "%";
+
+  let count = CONFIG.eliteCount;
+  const countEl = document.getElementById("eliteCount");
+  const showCount = () => { countEl.textContent = count; };
+  showCount();
+  /* 配信中にこのページをOBSで開いておけば、+ / - キーでElite達成数を手動カウントできる */
+  addEventListener("keydown", (e) => {
+    if (e.key === "+" || e.key === "=") { count++; showCount(); }
+    if (e.key === "-" && count > 0)     { count--; showCount(); }
+  });
+
+  document.getElementById("songs").innerHTML = CONFIG.songs.map(s =>
+    `<div class="song">
+       <span class="tick" style="background:${COLORS[s.color] || COLORS.other}"></span>
+       <span class="title"></span>
+       <span class="score"></span>
+       <span class="pt" style="color:${COLORS[s.color] || COLORS.other}"></span>
+     </div>`).join("");
+  document.querySelectorAll(".song").forEach((el, i) => {
+    el.querySelector(".title").textContent = CONFIG.songs[i].title;
+    el.querySelector(".score").textContent = CONFIG.songs[i].score;
+    el.querySelector(".pt").textContent = CONFIG.songs[i].pt;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* 月曜夜のIIDX YouTubeチャット用カスタムCSS
+   OBSブラウザソース（live_chat）の「カスタムCSS」に貼る
+   テーマ: 黒 × 深い青 / M PLUS 1p / フラット */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800&display=swap');
+
+body {
+  background: transparent !important;
+  font-family: "M PLUS 1p", sans-serif !important;
+  overflow: hidden !important;
+}
+
+/* チャット全体の背景を消す */
+yt-live-chat-renderer,
+yt-live-chat-item-list-renderer,
+yt-live-chat-header-renderer,
+yt-live-chat-message-input-renderer {
+  background: transparent !important;
+}
+yt-live-chat-header-renderer,
+yt-live-chat-message-input-renderer,
+yt-live-chat-ticker-renderer {
+  display: none !important;
+}
+
+/* 各コメント */
+yt-live-chat-text-message-renderer {
+  background: rgba(23, 23, 28, 0.92) !important;
+  border-left: 4px solid #2f5fd0 !important;
+  border-radius: 12px !important;
+  margin: 8px 10px !important;
+  padding: 10px 14px !important;
+}
+
+/* アイコン */
+yt-live-chat-text-message-renderer #author-photo {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  margin-right: 10px !important;
+}
+
+/* 名前 */
+yt-live-chat-text-message-renderer #author-name {
+  color: #8fb0ec !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+/* 本文 */
+yt-live-chat-text-message-renderer #message {
+  color: #f5f5f7 !important;
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+/* 配信者・モデレーターの名前を青バッジ風に */
+yt-live-chat-text-message-renderer[author-type="owner"] #author-name,
+yt-live-chat-text-message-renderer[author-type="moderator"] #author-name {
+  background: #2f5fd0 !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 1px 12px !important;
+}
+
+/* スーパーチャット */
+yt-live-chat-paid-message-renderer {
+  background: #2f5fd0 !important;
+  border-radius: 12px !important;
+  margin: 8px 10px !important;
+}
+yt-live-chat-paid-message-renderer #author-name,
+yt-live-chat-paid-message-renderer #message,
+yt-live-chat-paid-message-renderer #purchase-amount {
+  color: #fff !important;
+  font-family: "M PLUS 1p", sans-serif !important;
+}
+
+/* メンバー加入・ギフト系 */
+yt-live-chat-membership-item-renderer {
+  background: rgba(23, 23, 28, 0.92) !important;
+  border-left: 4px solid #c7ccd6 !important;
+  border-radius: 12px !important;
+  margin: 8px 10px !important;
+}
+
+/* スクロールバー非表示 */
+::-webkit-scrollbar { display: none !important; }
+
+/* --- テスト配信で確認した崩れ対策 --- */
+/* 「チャットへようこそ」等のシステム案内カードを消す */
+yt-live-chat-viewer-engagement-message-renderer,
+yt-live-chat-banner-manager,
+#action-panel,
+yt-live-chat-message-input-renderer {
+  display: none !important;
+}
+/* 名前と本文を縦に分ける */
+yt-live-chat-text-message-renderer #content {
+  display: block !important;
+}
+yt-live-chat-text-message-renderer #author-name {
+  display: inline-block !important;
+  margin-bottom: 2px !important;
+}
+yt-live-chat-text-message-renderer #message {
+  display: block !important;
+}
+/* ログイン案内・入力欄まわり（#panel-pages）を丸ごと消す */
+#panel-pages,
+yt-live-chat-app #panel-pages {
+  display: none !important;
+}
+/* スクロールバーを完全に消す */
+* { scrollbar-width: none !important; }
+*::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+yt-live-chat-item-list-renderer #item-scroller { overflow: hidden !important; }
+/* 名前の太字つぶれ対策：少し細く・字間を空ける */
+yt-live-chat-text-message-renderer #author-name {
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+/* 投稿の境目にうっすら横線 */
+yt-live-chat-text-message-renderer {
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
