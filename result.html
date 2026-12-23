@@ -38,7 +38,7 @@
 <body>
   <header>
     <h1 id="heading"></h1>
-    <div class="badge">月曜夜のIIDX</div>
+    <div class="badge" id="badge"></div>
     <div class="source">beat-seeker.com&nbsp;&nbsp;#BeatSeeker</div>
   </header>
 
@@ -77,7 +77,8 @@
   };
   const COLORS = { elite:"#f04e23", master:"#e02020", other:"#2f5fd0" };
 
-  document.getElementById("heading").textContent = CONFIG.date + " 今日の成果";
+  document.getElementById("heading").textContent = "今日の成果";
+  document.getElementById("badge").textContent = CONFIG.date;
   document.getElementById("updated").textContent = CONFIG.updated + "曲";
   document.getElementById("beatPt").textContent = CONFIG.beatPt;
   document.getElementById("remain").textContent = CONFIG.remain;
