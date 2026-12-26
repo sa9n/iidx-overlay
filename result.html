@@ -78,7 +78,7 @@
   const COLORS = { legend:"#d4af37", mythic:"#8b5cf6", ancient:"#2456c8", master:"#e02020", elite:"#f04e23", commander:"#d9a441", veteran:"#0fa47a", other:"#2f5fd0" };
   /* 単曲ptでTier色を決める: 175+ Legend / 170+ Mythic / 165+ Ancient? ではなくMaster帯は165+, Elite160+, Commander155+, Veteran150+ */
   const tierColor = (pt) => { const v=parseFloat(pt);
-    if (v>=175) return COLORS.legend; if (v>=170) return COLORS.mythic;
+    if (v>=180) return COLORS.legend; if (v>=175) return COLORS.mythic; if (v>=170) return COLORS.ancient;
     if (v>=165) return COLORS.master; if (v>=160) return COLORS.elite;
     if (v>=155) return COLORS.commander; if (v>=150) return COLORS.veteran;
     return COLORS.other; };
