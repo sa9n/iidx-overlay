@@ -51,7 +51,7 @@
   <section id="stats">
     <div class="stat"><span class="k">スコア更新</span><span class="v" id="updated"></span></div>
     <div class="stat"><span class="k">BEAT-PT</span><span class="v" id="beatPt"></span></div>
-    <div class="stat"><span class="k">Elite Vまで</span><span class="v" id="remain"></span></div>
+    <div class="stat"><span class="k">次のTierまで</span><span class="v" id="remain"></span></div>
     <div class="bar"><div class="fill" id="fill"></div></div>
   </section>
 
@@ -63,16 +63,16 @@
 <script>
   /* 当日はここだけ書き換える。color: elite=橙赤 / master=赤 / other=青 */
   const CONFIG = {
-    date: "12/26",
-    eliteCount: 4,
-    updated: 17,
-    beatPt: "16,370.9  (+10.5)",
-    remain: "あと29.1pt",
-    progress: 72, /* % */
+    date: "12/27",
+    eliteCount: 10,
+    updated: 47,
+    beatPt: "16,405.2  (+34.3)",
+    remain: "Master Iまであと94.8pt",
+    progress: 5, /* % */
     songs: [
-      { title: "G2 [A]",            score: "2,278 (MAX-98)",  pt: "167.0pt", color: "elite" },
-      { title: "RUGGED ASH [L]",    score: "1,976 (AAA+95)",  pt: "161.7pt", color: "elite"  },
-      { title: "HyperTwist [A]",    score: "3,215 (MAX-169)", pt: "161.3pt", color: "elite"  },
+      { title: "The Chase [A]",          score: "2,136 (AAA+95)",  pt: "171.2pt", color: "elite" },
+      { title: "ベラ・ベ・カラベラ [A]", score: "2,738 (MAX-134)", pt: "169.7pt", color: "elite" },
+      { title: "BitRacer [A]",           score: "3,360 (AAA+21)",  pt: "162.9pt", color: "elite" },
     ],
   };
   const COLORS = { legend:"#d4af37", mythic:"#8b5cf6", ancient:"#2456c8", master:"#e02020", elite:"#f04e23", commander:"#d9a441", veteran:"#0fa47a", other:"#2f5fd0" };
